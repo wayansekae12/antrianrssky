@@ -1,0 +1,221 @@
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --accent-color: #e74c3c;
+  --background-color: #ecf0f1;
+  --text-color: #2c3e50;
+  --success-color: #27ae60;
+  --warning-color: #f1c40f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: var(--primary-color);
+}
+
+.audio-control button {
+  padding: 0.5rem 1rem;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.current-number {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+#currentNumber {
+  font-size: 72px;
+  font-weight: bold;
+  color: var(--secondary-color);
+  margin: 1rem 0;
+}
+
+#currentService {
+  font-size: 24px;
+  color: var(--primary-color);
+}
+
+.queue-list ul {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.queue-list li {
+  padding: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  background: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+.voice-registration {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+#voiceRegister {
+  background-color: var(--accent-color);
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+}
+
+#voiceRegister:hover {
+  background-color: #c0392b;
+}
+
+#voiceStatus {
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.counter-controls .controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+#nextQueue {
+  background-color: var(--success-color);
+}
+
+#repeatCall {
+  background-color: var(--warning-color);
+}
+
+#resetQueue {
+  background-color: var(--accent-color);
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+}
+
+.call-log {
+  margin-top: 1rem;
+}
+.call-log ul {
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.call-log li {
+  padding: 0.5rem;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.statistics {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+#stats {
+  margin-top: 1rem;
+}
+
+.listening {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  #currentNumber {
+    font-size: 48px;
+  }
+
+  .counter-controls .controls {
+    grid-template-columns: 1fr;
+  }
+}

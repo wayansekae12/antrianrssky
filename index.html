@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Antrian Rumah Sakit</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Sistem Antrian Rumah Sakit</h1>
+        <div class="audio-control">
+          <button id="toggleAudio" aria-label="Toggle suara pengumuman">
+            🔊 Suara
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="current-number">
+          <h2>Nomor Antrian Saat Ini</h2>
+          <div id="currentNumber">-</div>
+          <div id="currentService">-</div>
+        </section>
+
+        <section class="queue-list">
+          <h2>Antrian Berikutnya</h2>
+          <ul id="queueList"></ul>
+        </section>
+
+        <section class="registration">
+          <h2>Pendaftaran Antrian</h2>
+          <form id="registrationForm">
+            <div class="form-group">
+              <label for="name">Nama:</label>
+              <input type="text" id="name" required />
+            </div>
+            <div class="form-group">
+              <label for="service">Layanan:</label>
+              <select id="service" required>
+                <option value="">Pilih Layanan</option>
+                <option value="Poli Umum">Poli Umum</option>
+                <option value="Poli Gigi">Poli Gigi</option>
+                <option value="Laboratorium">Laboratorium</option>
+                <option value="Kebidanan">Kebidanan</option>
+              </select>
+            </div>
+            <button type="submit">Daftar</button>
+          </form>
+          <div class="voice-registration">
+            <button id="voiceRegister" aria-label="Daftar dengan suara">
+              🎤 Daftar dengan Suara
+            </button>
+            <div id="voiceStatus"></div>
+          </div>
+        </section>
+
+        <section class="counter-controls">
+          <h2>Panel Petugas</h2>
+          <div class="controls">
+            <button id="nextQueue">Panggil Selanjutnya</button>
+            <button id="repeatCall">Ulangi Panggilan</button>
+            <button id="resetQueue" class="reset-button">Reset Antrian</button>
+          </div>
+          <div class="call-log">
+            <h3>Riwayat Panggilan</h3>
+            <ul id="callLog"></ul>
+          </div>
+        </section>
+
+        <section class="statistics">
+          <h2>Statistik</h2>
+          <div id="stats">
+            <p>Total Antrian: <span id="totalQueue">0</span></p>
+            <p>Rata-rata Waktu: <span id="avgTime">-</span></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
